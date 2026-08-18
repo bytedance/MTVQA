@@ -8,9 +8,11 @@ def evaluate_exact_match_accuracy(entries):
     for elem in entries:
         if isinstance(elem['annotation'], str):
             elem['annotation'] = [elem['annotation']]
+        # normalise both sides identially
+        prediction = elem['answer'].strip().lower().replace(".", "")
         score = max([
             (1.0 if
-            (ann.strip().lower() in  elem['answer'].strip().lower().replace(".","") ) else 0.0)
+            (ann.strip().lower().replace(".", "") in prediction) else 0.0)
             for ann in elem['annotation']
         ])
         scores.append(score)
